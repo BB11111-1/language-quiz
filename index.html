@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>「で」还是「に」？——场所助词自主练习</title>
+<style>
+:root{
+  --bg:#eef2f7;
+  --card:#ffffff;
+  --ink:#1f2937;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --primary:#1668ad;
+  --primary-dark:#0b3f75;
+  --primary-soft:#eaf3fc;
+  --ok:#15803d;
+  --ok-soft:#ecfdf3;
+  --bad:#c0392b;
+  --bad-soft:#fef2f2;
+  --warn:#b45309;
+  --warn-soft:#fffbeb;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  padding-bottom:46px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+
+/* header */
+header.top{
+  background:linear-gradient(120deg,#0b2e5b 0%,#116db0 100%);
+  color:#fff;padding:24px 0 28px;border-radius:0 0 22px 22px;
+  box-shadow:0 8px 22px rgba(11,46,91,.18);
+}
+.top h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:.3px}
+.top .sub{opacity:.88;font-size:13px;margin:0}
+.top .badge{
+  display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.32);border-radius:999px;
+  padding:5px 12px;font-size:12px;letter-spacing:.05em;
+}
+
+/* cards */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;margin-top:16px;box-shadow:0 4px 16px rgba(15,23,42,.05);
+}
+.card h2{font-size:17px;margin:0 0 12px;color:var(--primary-dark)}
+.goal{font-size:14.5px;margin:0 0 12px;color:#374151}
+.goal b{color:var(--primary)}
+.key{color:#0b3f75;background:#eaf3fc;border-radius:6px;padding:1px 6px;font-weight:700}
+.rule{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:10px;margin-top:8px;font-size:14px;
+}
+.rule.de{background:var(--primary-soft)}
+.rule.ni{background:var(--warn-soft)}
+.rule .tag{
+  flex:0 0 auto;font-weight:800;font-size:17px;
+  width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;
+}
+.rule.de .tag{background:var(--primary)}
+.rule.ni .tag{background:#d97706}
+.rule .rt{color:#334155}
+.rule .rt b{color:var(--primary-dark)}
+.tip{
+  margin:12px 0 0;padding:9px 12px;border-left:4px solid var(--primary);
+  background:#f5f9fe;border-radius:8px;font-size:13.5px;color:#475569;
+}
+
+/* progress */
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.phead h2{margin:0}
+.pnum{font-size:13px;color:var(--muted);white-space:nowrap}
+.pnum b{color:var(--primary-dark)}
+.bar{height:8px;background:#e8eef5;border-radius:999px;margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#116db0,#3b9be0);border-radius:999px;transition:width .25s ease}
+
+/* buttons */
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 4px}
+.btn{
+  min-height:44px;padding:0 16px;border-radius:11px;border:1px solid transparent;
+  font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;
+}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary:hover:not(:disabled){background:var(--primary-dark)}
+.btn.ghost{background:#fff;color:var(--primary-dark);border-color:#cbdcec}
+.btn.ghost:hover:not(:disabled){background:var(--primary-soft)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+#wrongBtn.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.notice{
+  display:none;margin-top:10px;padding:10px 12px;border-radius:9px;
+  background:var(--warn-soft);color:var(--warn);font-size:13.5px;border:1px solid #fde68a;
+}
+.notice.show{display:block}
+
+/* result */
+.result{
+  display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px;padding:13px 14px;
+  border-radius:12px;font-size:14px;
+}
+.result[hidden]{display:none}
+.result.full{background:var(--ok-soft);border:1px solid #bbe7c9;color:#14532d}
+.result.partial{background:var(--bad-soft);border:1px solid #f3c6c2;color:#7f1d1d}
+.rmark{
+  flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;color:#fff;background:var(--ok);font-size:16px;
+}
+.result.partial .rmark{background:var(--bad)}
+.result b{font-size:15px}
+.result p{margin:3px 0 0;opacity:.9}
+
+/* questions */
+.list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:13px}
+.q{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fff;transition:.15s}
+.q.pending{border-style:dashed}
+.q.miss{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px rgba(245,158,11,.12)}
+.q.right{border-color:#86d6a5;background:var(--ok-soft)}
+.q.wrong{border-color:#f0a9a3;background:var(--bad-soft)}
+.qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:11px}
+.idx{
+  flex:0 0 auto;width:27px;height:27px;border-radius:50%;background:#eef2f7;color:var(--muted);
+  display:grid;place-items:center;font-size:13px;font-weight:700;
+}
+.q.right .idx{background:var(--ok);color:#fff}
+.q.wrong .idx{background:var(--bad);color:#fff}
+.qbody{min-width:0}
+.sent{margin:0;font-size:17px;font-weight:600;color:#0f2b4a}
+.cn{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{
+  min-height:50px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;
+  font:700 20px/1 "Hiragino Sans","Yu Gothic",sans-serif;color:#334155;cursor:pointer;transition:.15s;
+}
+.opt:hover{border-color:var(--primary);background:var(--primary-soft)}
+.opt.sel{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-dark);box-shadow:0 0 0 2px rgba(22,104,173,.18)}
+.fb{margin-top:11px;border-radius:10px;padding:11px 12px;font-size:13.5px}
+.fb.good{background:#dcf5e6;color:#166534}
+.fb.bad{background:#fde4e1;color:#991b1b}
+.fb .h{font-weight:700;margin-bottom:5px}
+.fb p{margin:3px 0 0}
+.fb b{color:inherit}
+
+footer.note{margin-top:18px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
+
+@media(max-width:430px){
+  .wrap{padding:0 11px}
+  header.top{padding:20px 0 24px}
+  .top h1{font-size:22px}
+  .card{padding:15px}
+  .opts{grid-template-columns:1fr 1fr}
+  .btn{padding:0 13px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>「で」还是「に」？</h1>
+    <p class="sub">初级日语 · 动作场所与存在场所 · 手机端自主练习</p>
+    <span class="badge">日本語 · 初級文法 · 場所の助詞</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" aria-labelledby="goalTitle">
+    <h2 id="goalTitle">学习目标</h2>
+    <p class="goal">能根据<span class="key">谓语</span>选择表示场所的助词：判断关键是<span class="key">看谓语，不看地点名词</span>。</p>
+    <div class="rule de">
+      <span class="tag">で</span>
+      <span class="rt">动作动词（<span lang="ja">読む・食べる・勉強する・会う</span>…）→ <b>动作发生的场所</b>：在图书馆看书。</span>
+    </div>
+    <div class="rule ni">
+      <span class="tag">に</span>
+      <span class="rt">存在句（<span lang="ja">あります・います</span>）→ <b>人/物存在的场所</b>：图书馆里有学生。</span>
+    </div>
+    <p class="tip">小提示：「に」也常表示动作对象（如 <span lang="ja">友達に会います</span>）或去向（<span lang="ja">図書館に行きます</span>），做题时先看空格问的是不是「场所」。</p>
+  </section>
+
+  <section class="card" aria-labelledby="quizTitle">
+    <div class="phead">
+      <h2 id="quizTitle">全部题目（共 5 题）</h2>
+      <span class="pnum">已作答 <b id="answered">0</b> / <b id="total">5</b></span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+    <div class="actions">
+      <button id="submitBtn" class="btn primary" type="button">交卷</button>
+      <button id="wrongBtn" class="btn ghost" type="button" disabled>只练错题</button>
+      <button id="redoBtn" class="btn ghost" type="button">全部重做</button>
+    </div>
+
+    <div id="notice" class="notice" role="status"></div>
+    <div id="result" class="result" role="status" hidden></div>
+
+    <ol id="list" class="list"></ol>
+
+    <footer class="note">
+      共 5 题，每题 1 分 · 交卷前可反复改选 · 离线可用，无需登录<br>
+      进度自动保存在本机，刷新后可继续作答
+    </footer>
+  </section>
+
+</main>
+
+<script>
+/* 题库：每题唯一答案，含正确项与错项解析 */
+var BANK = [
+  {id:'q1', sentence:'図書館（　）本を読みます。', cn:'我在图书馆看书。', answer:'で',
+   ok:'谓语「読みます」是动作动词，表示"看书"这个动作发生的场所，用「で」。',
+   no:'「に」用于存在句（あります・います）表示存在的场所；本句有动作，不能用「に」。'},
+  {id:'q2', sentence:'机の上（　）本があります。', cn:'桌子上有一本书。', answer:'に',
+   ok:'谓语「あります」是存在句，表示"有、存在"，存在的场所用「に」。',
+   no:'「で」表示动作发生的场所；本句只是说明书在哪里，没有动作，不能用「で」。'},
+  {id:'q3', sentence:'駅（　）友達に会います。', cn:'我在车站见朋友。', answer:'で',
+   ok:'谓语「会います」是动作动词，"见面"这一动作发生的场所用「で」。注意「友達に」的「に」是动作对象，不是场所。',
+   no:'空格处问的是"见面的场所"，不是动作对象，所以用「で」而不是「に」。'},
+  {id:'q4', sentence:'教室（　）学生がいます。', cn:'教室里有学生。', answer:'に',
+   ok:'谓语「います」是存在句，表示"有、在"，学生存在的场所用「に」。',
+   no:'「で」用于动作场所；句中学生只是"在"教室里，并没有动作，应用「に」。'},
+  {id:'q5', sentence:'公園（　）散歩します。', cn:'我在公园散步。', answer:'で',
+   ok:'谓语「散歩します」是动作动词，"散步"这一动作发生的场所用「で」。',
+   no:'「に」用于存在句表示存在的场所；"散步"是动作，应用「で」。'}
+];
+
+var KEY = 'jp_de_ni_quiz_v1';
+var S = {mode:'all', answers:{}, submitted:false, wrongIds:[], practiceIds:[], score:0};
+
+function $(id){return document.getElementById(id)}
+function active(){
+  if(S.mode==='wrong' && S.practiceIds.length)
+    return BANK.filter(function(q){return S.practiceIds.indexOf(q.id)>-1});
+  return BANK;
+}
+function load(){
+  try{
+    var r = localStorage.getItem(KEY);
+    if(r){
+      var o = JSON.parse(r);
+      Object.keys(S).forEach(function(k){ if(o[k]!==undefined) S[k]=o[k] });
+    }
+  }catch(e){}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function cardHTML(q,i){
+  var chosen = S.answers[q.id];
+  var ok = chosen===q.answer;
+  var cls = 'q' + (!chosen?' pending':'') + (S.submitted?(ok?' right':' wrong'):'');
+  var optHTML = '';
+  if(S.submitted){
+    var h = (ok?'✓ 回答正确':'✗ 回答错误') + '　·　正确答案 <b>「'+q.answer+'」</b>　·　你选了 <b>「'+(chosen||'未作答')+'」</b>';
+    var body = '<p>'+q.ok+'</p>' + (ok?'':'<p>'+q.no+'</p>');
+    optHTML = '<div class="fb '+(ok?'good':'bad')+'"><div class="h">'+h+'</div>'+body+'</div>';
+  }else{
+    optHTML = '<div class="opts">' +
+      '<button type="button" class="opt'+(chosen==='で'?' sel':'')+'" data-v="で" aria-label="选择 で">で</button>' +
+      '<button type="button" class="opt'+(chosen==='に'?' sel':'')+'" data-v="に" aria-label="选择 に">に</button>' +
+      '</div>';
+  }
+  return '<li class="'+cls+'" id="card-'+q.id+'" data-id="'+q.id+'">'+
+    '<div class="qhead"><span class="idx">'+(i+1)+'</span><div class="qbody">'+
+    '<p class="sent">'+q.sentence+'</p><p class="cn">'+q.cn+'</p></div></div>'+optHTML+'</li>';
+}
+
+function updateProgress(){
+  var qs = active();
+  var n = qs.filter(function(q){return S.answers[q.id]}).length;
+  $('answered').textContent = n;
+  $('total').textContent = qs.length;
+  $('bar').style.width = (qs.length? n/qs.length*100 : 0)+'%';
+}
+
+function updateButtons(){
+  $('submitBtn').disabled = S.submitted;
+  var canWrong = S.submitted && S.wrongIds.length>0;
+  $('wrongBtn').disabled = !canWrong;
+  $('wrongBtn').classList.toggle('on', canWrong && S.mode==='wrong');
+}
+
+function renderResult(){
+  var el = $('result');
+  if(!S.submitted){el.hidden=true;return}
+  el.hidden=false;
+  var qs = active();
+  var full = S.score===qs.length;
+  el.className = 'result '+(full?'full':'partial');
+  el.innerHTML =
+    '<div class="rmark">'+(full?'✓':'!')+'</div><div>'+
+    '<b>'+(full?'全部正确！'+S.score+' / '+qs.length:'得分 '+S.score+' / '+qs.length)+'</b>'+
+    '<p>'+(full
+      ? '你已经掌握「で」与「に」的区别，可以点「全部重做」再巩固一遍。'
+      : '有 '+S.wrongIds.length+' 题答错，正确答案与解析已显示在下方。可点「只练错题」针对性巩固。')+
+    '</p></div>';
+}
+
+function render(){
+  var qs = active();
+  $('quizTitle').textContent = S.mode==='wrong'
+    ? '只练错题（共 '+qs.length+' 题）' : '全部题目（共 5 题）';
+  $('list').innerHTML = qs.map(function(q,i){return cardHTML(q,i)}).join('');
+  if(!S.submitted){
+    Array.prototype.forEach.call($('list').querySelectorAll('.opt'),function(b){
+      b.addEventListener('click',function(){
+        choose(b.closest('.q').dataset.id, b.dataset.v);
+      });
+    });
+  }
+  updateProgress(); updateButtons(); renderResult();
+}
+
+function choose(id,v){
+  if(S.submitted)return;
+  S.answers[id]=v; save();
+  var card = $('card-'+id);
+  Array.prototype.forEach.call(card.querySelectorAll('.opt'),function(b){
+    b.classList.toggle('sel', b.dataset.v===v);
+  });
+  card.classList.remove('pending','miss');
+  updateProgress();
+}
+
+function submit(){
+  var qs = active();
+  var miss = qs.filter(function(q){return !S.answers[q.id]});
+  if(miss.length){
+    var ns = $('notice');
+    ns.textContent = '还有 '+miss.length+' 题未作答（第 '+miss.map(function(q){return qs.indexOf(q)+1}).join('、')+' 题），请先作答再交卷。';
+    ns.className='notice show';
+    miss.forEach(function(q){$('card-'+q.id).classList.add('miss')});
+    $('card-'+miss[0].id).scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  $('notice').className='notice';
+  S.wrongIds = qs.filter(function(q){return S.answers[q.id]!==q.answer}).map(function(q){return q.id});
+  S.score = qs.length - S.wrongIds.length;
+  S.submitted = true; save(); render();
+  $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+$('submitBtn').addEventListener('click',submit);
+$('wrongBtn').addEventListener('click',function(){
+  if(!S.submitted || !S.wrongIds.length)return;
+  S.mode='wrong';
+  S.practiceIds = S.wrongIds.slice();
+  S.answers={}; S.submitted=false; S.score=0;
+  save(); render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+$('redoBtn').addEventListener('click',function(){
+  S.mode='all'; S.answers={}; S.submitted=false;
+  S.wrongIds=[]; S.practiceIds=[]; S.score=0;
+  save(); render(); window.scrollTo({top:0,behavior:'smooth'});
+});
+
+load(); render();
+</script>
+</body>
+</html>
